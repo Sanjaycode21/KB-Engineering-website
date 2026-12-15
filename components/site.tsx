@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
+  Search,
   ArrowRight,
   Menu,
   X,
@@ -31,6 +32,12 @@ export function Button({
 }
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [term, setTerm] = useState("");
+  const matches = [
+    ...industrialCategories,
+    ...["About", "Services", "Products", "Contact"].map(name => ({ name, href: "/" + name.toLowerCase() })),
+  ].filter(item => item.name.toLowerCase().includes(term.trim().toLowerCase()));
   const productsMenu = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
   useEffect(() => {
@@ -49,15 +56,8 @@ export function Header() {
   }, []);
   useEffect(() => setOpen(false), [path]);
   return (
-    <header className="header">
-      <div className="kb-contact">
-        <div className="container">
-          <a href={company.map}><MapPin size={14} />Ranipet, Tamil Nadu</a>
-          <a href={`mailto:${company.email}`}><Mail size={14} />{company.email}</a>
-          <a href="tel:+917339517139"><Phone size={14} />{company.phone}</a>
-        </div>
-      </div>
-      <div className="container nav">
+    <>
+      <div className="brand-row">
         <Link href="/" aria-label="K B Engineering home" className="logo">
           <Image
             className="logo-symbol"
@@ -76,6 +76,15 @@ export function Header() {
             priority
           />
         </Link>
+        <div className="brand-actions">
+          <a href={company.whatsapp} aria-label="WhatsApp"><Phone /></a>
+          <a href={`mailto:${company.email}`} aria-label="Email"><Mail /></a>
+          <a href={company.map} aria-label="Directions"><MapPin /></a>
+          <Link href="/contact">Enquire</Link>
+        </div>
+      </div>
+      <header className="header">
+      <div className="container nav">
         <nav
           onClick={(event) => {
             if (event.target instanceof Element && event.target.closest("a")) {
@@ -115,18 +124,35 @@ export function Header() {
               {x}
             </Link>
           ))}
-          <Button href="/contact">Request a Quote</Button>
+
         </nav>
+        <button className="site-search" aria-label="Search website" aria-expanded={searching}
+          onClick={() => { setSearching(!searching); setOpen(false); }}>
+          {searching ? <X /> : <Search />}
+        </button>
+        {searching && (
+          <div className="search-panel" onKeyDown={event => {
+            if (event.key === "Escape") setSearching(false);
+          }}>
+            <input autoFocus value={term} placeholder="Search products and pages" aria-label="Search products and pages"
+              onChange={event => setTerm(event.target.value)} />
+            {matches.map(item => (
+              <Link key={item.name} href={item.href} onClick={() => setSearching(false)}>{item.name}</Link>
+            ))}
+            {!matches.length && <p>No results found.</p>}
+          </div>
+        )}
         <button
           className="menu-toggle"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          onClick={() => { setOpen(!open); setSearching(false); }}
         >
           {open ? <X /> : <Menu />}
         </button>
       </div>
     </header>
+    </>
   );
 }
 export function Footer() {
