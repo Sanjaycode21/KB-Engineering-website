@@ -1912,162 +1912,169 @@ footer {
   }
 }
 
-/* Corporate navigation and contact details */
-.kb-contact {
-  background: var(--dark);
-  color: white;
-  font-size: 12px;
-}
-.kb-contact .container, .kb-contact a {
+
+.brand-row, .brand-actions, .brand-actions a, .header .nav, .division-title p,
+.factory-view a, .all-products, .capability-grid span {
   display: flex;
   align-items: center;
-  gap: 9px;
 }
-.kb-contact .container {
-  min-height: 36px;
-  gap: 28px;
+.brand-row, .header .nav {
+  width: 87%;
+  max-width: 1440px;
+  margin: auto;
+  justify-content: space-between;
 }
-.kb-contact a:first-child { margin-right: auto; }
-.kb-contact svg, .kb-contact a:hover { color: #efbf54; }
-.header .nav { min-height: 86px; }
-.header .logo { max-width: 40%; }
-.header .navigation { gap: clamp(14px, 1.8vw, 32px); }
-.header .navigation .button, .kb-home .button {
-  border-radius: 0;
-  background: #edbb51;
-  color: var(--dark);
-  border: 0;
+.brand-row { min-height: 83px; }
+.brand-row .logo { max-width: min(52%, 440px); }
+.brand-actions { gap: 20px; color: var(--dark); }
+.brand-actions svg { width: 20px; }
+.brand-actions a:last-child {
+  padding: 11px 23px;
+  box-shadow: 0 4px 18px #031b331c;
+  border-radius: 28px;
+  font-weight: bold;
 }
-.header .navigation .button:hover, .kb-home .button:hover {
-  background: #ffda85;
-  color: var(--dark);
+.header { background: var(--navy); color: white; }
+.header .nav { min-height: 78px; }
+.header .navigation {
+  color: white;
+  font-size: 18px;
+  gap: clamp(20px, 3vw, 58px);
 }
-html { scroll-padding-top: 130px; }
-.page-intro {
-  background: linear-gradient(95deg, #031b33 15%, #062c50d9 57%, #062c5066),
-    url('/images/client-process-equipment.jpg') center 45% / cover;
-  border-bottom: 4px solid var(--gold);
+.header .navigation > a:not(.button), .kb-menu summary {
+  padding: 13px 22px;
+  border-radius: 19px;
+  cursor: pointer;
 }
-.page-intro .intro-lines { display: none; }
-footer { border-top: 4px solid var(--gold); }
-footer .kb-footer-logo {
-  display: inline-flex;
-  padding: 10px 15px;
+.header .navigation a[aria-current], .header .navigation > a:hover, .kb-menu[open] summary {
+  color: var(--navy);
   background: white;
-  margin-bottom: 20px;
 }
-
-/* Photo banner and direct links */
+.header .navigation > a:after { display: none; }
+.kb-menu { position: relative; }
+.kb-menu summary { list-style: none; }
+.kb-menu summary::after { content: " ▾"; }
+.kb-menu > div, .search-panel {
+  position: absolute;
+  top: 100%;
+  background: white;
+  color: var(--navy);
+  width: min(360px, 92vw);
+  box-shadow: 0 12px 26px #031b3326;
+  max-height: 65svh;
+  overflow: auto;
+  padding: 14px;
+}
+.search-panel { right: 5%; }
+.search-panel input { width: 100%; padding: 12px; border: 1px solid #bfcbd7; }
+.kb-menu a, .search-panel a { display: block; padding: 10px; font-size: 14px; }
+.kb-menu a:hover, .search-panel a:hover { background: var(--light); }
+.site-search { color: white; border-left: 1px solid white; padding: 8px 25px; }
+.site-search svg { width: 32px; height: 32px; }
 .kb-home { background: white; }
-.kb-home .hero { height: clamp(510px, 63svh, 750px); }
-.kb-home .hero-shade {
-  background: linear-gradient(90deg, #021933ee, #041e39a6 48%, #041e391f 94%),
-    linear-gradient(transparent 62%, #01152999);
-}
-.kb-home .hero-copy {
-  padding: 0;
-  max-width: 850px;
-}
-.kb-home .hero-copy::before { display: none; }
-.kb-home .hero .eyebrow { color: white; text-transform: uppercase; }
-.kb-home .hero h1 {
-  font-size: clamp(42px, 5vw, 78px);
-  line-height: 1.08;
-}
-.kb-home .hero em { color: #f1c365; }
-.kb-home .hero-description { max-width: 510px; color: white; }
-.kb-home .hero-caption { bottom: 24px; }
-.kb-links {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
-  background: white;
-}
-.kb-links a {
+.workshop, .factory-view, .capability-grid a {
   position: relative;
   overflow: hidden;
-  background: var(--navy);
-  min-height: clamp(180px, 16vw, 330px);
   display: flex;
-  align-items: end;
-}
-.kb-links img {
-  object-fit: cover;
-  transition: transform .55s ease;
-}
-.kb-links span {
-  position: relative;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  width: 100%;
-  height: 100%;
-  padding: clamp(20px, 2.4vw, 42px);
-  background: linear-gradient(#041b351a, #031b33ed);
   color: white;
-  font-size: clamp(19px, 1.8vw, 32px);
-  font-weight: 700;
 }
-.kb-links svg { color: #ffcf68; }
-.kb-links a:is(:hover,:focus-visible) img { transform: scale(1.07); }
-.kb-links a:is(:hover,:focus-visible) span { box-shadow: inset 0 -5px #edbb51; }
-.kb-products { padding-block: clamp(44px, 6vw, 100px); }
-.kb-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin-bottom: 32px;
+.workshop {
+  height: clamp(480px, 40vw, 740px);
+  align-items: flex-end;
+  padding: 0 8% clamp(65px, 6.6vw, 115px);
+  background: var(--dark);
 }
-.kb-products .product-card { border-radius: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .kb-products .product-card {
-      animation: kb-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-    @keyframes kb-rise {
-      from { opacity: .3; translate: 0 28px; }
-      to { opacity: 1; translate: 0; }
-    }
-  }
-}
-@media (max-width: 950px) {
-  .header .logo { max-width: 78%; }
-  .header .navigation { gap: 0; max-height: 75svh; overflow: auto; }
-  .kb-contact a:first-child { display: none; }
-  .kb-contact .container { justify-content: space-between; gap: 5px; }
-}
-@media (max-width: 760px) {
-  .kb-links { grid-template-columns: repeat(2, 1fr); }
-  .kb-links a { min-height: 145px; }
-  .kb-links span { font-size: 16px; padding: 14px; }
-  .kb-links svg { width: 18px; }
-  .header .nav { min-height: 70px; }
-  .kb-contact { font-size: 10px; }
-  .kb-contact a { gap: 4px; }
-  .kb-home .hero { height: auto; min-height: 500px; }
-  .kb-home .hero-inner { height: auto; min-height: 500px; padding-block: 48px 86px; }
-  .kb-home .hero h1 { font-size: clamp(32px, 8.8vw, 50px); }
-  .kb-home .hero-shade { background: linear-gradient(100deg, #031b33ef, #031b3385); }
-  .kb-home .hero-caption { left: 0; right: auto; }
-}
-
-.kb-menu { position: relative; }
-.kb-menu summary { cursor: pointer; padding-block: 16px; list-style: none; }
-.kb-menu summary::after { content: "⌄"; margin-left: 5px; }
-.kb-menu > div {
+.workshop img, .factory-view img, .capability-grid img { object-fit: cover; }
+.workshop::after, .capability-grid a::after {
+  content: "";
   position: absolute;
-  right: 0;
-  width: 300px;
-  background: white;
-  border-top: 3px solid var(--gold);
-  box-shadow: 0 14px 32px #031b3329;
+  inset: 0;
+  background: linear-gradient(180deg, #030d1726, #02091240 40%, #020912a8);
 }
-.kb-menu a { display: block; padding: 12px 18px; font-size: 13px; }
-.kb-menu a:hover, .kb-menu a:focus-visible { background: var(--light); }
+.workshop > div, .factory-view > div, .capability-grid span { position: relative; z-index: 1; }
+.workshop > div { text-shadow: 0 2px 7px #0009; }
+.workshop p { text-transform: uppercase; font-size: 19px; margin-bottom: 18px; }
+.workshop p::before, .factory-view p::before {
+  display: block;
+  content: "";
+  width: 65px;
+  height: 3px;
+  margin-bottom: 28px;
+  background: #edb946;
+}
+.workshop h1, .division-title h2 {
+  font-size: clamp(34px, 3.25vw, 60px);
+  line-height: 1.14;
+  letter-spacing: -.022em;
+  color: white;
+}
+.workshop h1 span { color: #ffca58; }
+.division-title { width: 79%; margin: auto; padding: 54px 0 32px; }
+.division-title p { gap: 22px; font-size: 20px; margin-bottom: 22px; }
+.division-title svg { color: var(--gold); width: 30px; height: 30px; }
+.division-title h2 { color: #101b24; }
+.division-title h2 span { color: #986913; }
+.factory-view { min-height: clamp(450px, 38vw, 680px); align-items: center; justify-content: flex-end; }
+.factory-view > div {
+  background: #062c50df;
+  width: 50%;
+  padding: 40px 7vw 38px 36px;
+  font-size: 18px;
+}
+.factory-view a, .all-products {
+  background: white;
+  color: var(--navy);
+  border-radius: 28px;
+  width: fit-content;
+  padding: 13px 23px;
+  margin-top: 22px;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.capability-grid, .catalogue .product-grid {
+  width: 79%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+.capability-grid a { align-items: end; min-height: 285px; }
+.capability-grid span { width: 100%; padding: 24px; justify-content: space-between; font-size: 22px; font-weight: bold; }
+.capability-grid img { transition: transform .5s; }
+.capability-grid a:hover img { transform: scale(1.06); }
+.catalogue { padding-bottom: 64px; }
+.all-products { margin: 32px auto 0; color: white; background: var(--navy); }
+.all-products:hover, .factory-view a:hover { background: #ffca58; color: var(--dark); }
+footer { border-top: 4px solid var(--gold); }
+footer .kb-footer-logo { display: inline-flex; background: white; padding: 12px; margin-bottom: 18px; }
+.page-intro { background: linear-gradient(90deg,#031b33,#062c5099), url('/images/client-process-equipment.jpg') center / cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop img { animation: workshop-pan 20s ease-in-out infinite alternate; }
+  @keyframes workshop-pan { to { transform: scale(1.09); } }
+}
 @media (max-width: 950px) {
+  .header .nav { min-height: 56px; flex-direction: row-reverse; }
+  .header .navigation { color: var(--navy); gap: 0; max-height: 75svh; overflow: auto; }
+  .header .menu-toggle { color: white; }
+  .site-search { padding: 4px 12px; }
+  .site-search svg { width: 25px; height: 25px; }
   .kb-menu > div { position: static; width: 100%; box-shadow: none; }
+  .factory-view > div { width: 70%; }
+  .capability-grid, .catalogue .product-grid, .division-title { width: 88%; }
+  .capability-grid span { font-size: 17px; padding: 12px; }
+}
+@media (max-width: 700px) {
+  .brand-row { min-height: 70px; }
+  .brand-row .logo { max-width: 72%; }
+  .brand-actions { gap: 12px; }
+  .brand-actions a:nth-child(n+3) { display: none; }
+  .workshop { height: 460px; padding: 0 6% 60px; }
+  .workshop p { font-size: 14px; }
+  .workshop h1, .division-title h2 { font-size: clamp(26px, 7vw, 38px); }
+  .division-title { padding: 36px 0 24px; }
+  .division-title p { margin-bottom: 12px; font-size: 17px; gap: 12px; }
+  .factory-view { align-items: end; min-height: 490px; }
+  .factory-view > div { width: 94%; font-size: 16px; padding: 26px; }
+  .capability-grid, .catalogue .product-grid { grid-template-columns: 1fr; }
 }
