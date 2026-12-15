@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Menu,
@@ -31,10 +31,32 @@ export function Button({
 }
 export function Header() {
   const [open, setOpen] = useState(false);
+  const productsMenu = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
+  useEffect(() => {
+    function dismiss(event: Event) {
+      const menu = productsMenu.current;
+      if (menu && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
   useEffect(() => setOpen(false), [path]);
   return (
     <header className="header">
+      <div className="kb-contact">
+        <div className="container">
+          <a href={company.map}><MapPin size={14} />Ranipet, Tamil Nadu</a>
+          <a href={`mailto:${company.email}`}><Mail size={14} />{company.email}</a>
+          <a href="tel:+917339517139"><Phone size={14} />{company.phone}</a>
+        </div>
+      </div>
       <div className="container nav">
         <Link href="/" aria-label="K B Engineering home" className="logo">
           <Image
@@ -55,10 +77,32 @@ export function Header() {
           />
         </Link>
         <nav
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a")) {
+              setOpen(false);
+              if (productsMenu.current) productsMenu.current.open = false;
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && productsMenu.current?.open) {
+              productsMenu.current.open = false;
+              productsMenu.current.querySelector("summary")?.focus();
+            }
+          }}
           aria-label="Main navigation"
           className={open ? "navigation open" : "navigation"}
         >
-          {["Home", "About", "Services", "Products", "Contact"].map((x) => (
+          {["Home", "About", "Services", "Products", "Contact"].map((x) => x === "Products" ? (
+            <details key={x} ref={productsMenu} className="kb-menu">
+              <summary>Products</summary>
+              <div>
+                <Link href="/products">All products</Link>
+                {industrialCategories.map((product) => (
+                  <Link key={product.slug} href={product.href}>{product.name}</Link>
+                ))}
+              </div>
+            </details>
+          ) : (
             <Link
               aria-current={
                 path === (x === "Home" ? "/" : `/${x.toLowerCase()}`)
@@ -90,6 +134,9 @@ export function Footer() {
     <footer>
       <div className="container footer-grid">
         <div>
+          <Link href="/" className="kb-footer-logo">
+            <Image src="/images/logo-symbol.png" width={145} height={49} alt="K B Engineering home" />
+          </Link>
           <p>
             Engineering, procurement and fabrication.
             <br />
@@ -97,7 +144,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h3>Explore</h3>
+          <h3>Quick links</h3>
           {["About", "Services", "Products", "Contact"].map((x) => (
             <Link key={x} href={`/${x.toLowerCase()}`}>
               {x}
@@ -125,6 +172,9 @@ export function Footer() {
           <a href={company.map} target="_blank" rel="noreferrer">
             <MapPin size={18} />
             {company.address}
+          </a>
+          <a href={company.map} target="_blank" rel="noreferrer">
+            Get directions <ArrowUpRight size={15} />
           </a>
           <p>Working hours: 9:00 AM – 6:00 PM</p>
           <a href={company.whatsapp}>
