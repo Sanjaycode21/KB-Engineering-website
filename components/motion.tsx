@@ -20,47 +20,16 @@ export default function Motion() {
         if (!context.conditions?.motion) return;
         const desktop = Boolean(context.conditions.desktop);
         const ctx = gsap.context(() => {
-          // A brief desktop hold gives the alignment time to register.
-          // Short screens and mobile retain ordinary scrolling without pinning.
-          const pinHero = desktop && window.innerHeight >= 720;
-          const hero = gsap.timeline({
-            defaults: { ease: "none" },
+          gsap.to(".hero-photo", {
+            scale: 1.06,
+            ease: "none",
             scrollTrigger: {
               trigger: ".hero",
-              start: () =>
-                `top top+=${document.querySelector("header")?.offsetHeight ?? 105}`,
-              end: pinHero ? "+=420" : "bottom top",
-              pin: pinHero,
-              scrub: 0.65,
-              invalidateOnRefresh: true,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
             },
           });
-          hero
-            .to(
-              ".hero-photo",
-              { scale: desktop ? 1.15 : 1.045, yPercent: desktop ? 5 : 0 },
-              0,
-            )
-            .to(".hero-copy", { y: desktop ? -48 : -15, opacity: 0.85 }, 0)
-            .to(".metal-piece", { rotation: 0, x: 0, y: 0, stagger: 0.04 }, 0)
-            .fromTo(
-              ".geometry-hero .geometry-plate",
-              {
-                x: (i) => [-65, 22, -18, 70][i],
-                y: (i) => [42, -40, 32, -26][i],
-                rotation: (i) => [-13, 8, -7, 12][i],
-                transformOrigin: "50% 50%",
-              },
-              { x: 0, y: 0, rotation: 0, stagger: 0.06 },
-              0,
-            )
-            .fromTo(
-              ".geometry-hero .geometry-line",
-              { strokeDasharray: 1, strokeDashoffset: 1 },
-              { strokeDashoffset: 0, stagger: 0.08 },
-              0.12,
-            )
-            .from(".geometry-hero .geometry-nodes", { opacity: 0 }, 0.5);
           gsap.to(".scroll-progress", {
             scaleX: 1,
             ease: "none",

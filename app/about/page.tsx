@@ -19,7 +19,7 @@ export default function About() {
         }
       />
       <section className="content-section container">
-        <div className="two-column">
+        <div id="overview" className="two-column">
           <div className="content-image">
             <Image
               src="/images/client-pressure-vessels.jpg"
@@ -51,7 +51,7 @@ export default function About() {
             </p>
           </div>
         </div>
-        <div className="approach">
+        <div id="approach" className="approach">
           <article>
             <h3>Understand the scope</h3>
             <p>

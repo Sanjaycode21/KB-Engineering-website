@@ -12,7 +12,8 @@ export const products = [
     slug: "skid-mounted-packages",
     name: "Skid Mounted Packages",
     image: "skid-mounted-packages",
-    imageAlt: "Illustration of a skid-mounted process package with pumps, vessel and pipework",
+    imageAlt:
+      "Illustration of a skid-mounted process package with pumps, vessel and pipework",
     description:
       "Integrated packages arranged around your process requirements.",
     items: [
@@ -50,7 +51,8 @@ export const products = [
     slug: "sludge-treatment-plant",
     name: "Sludge Treatment Plant",
     image: "sludge-treatment-plant",
-    imageAlt: "Illustration of a sludge treatment plant with thickener basin and dewatering equipment",
+    imageAlt:
+      "Illustration of a sludge treatment plant with thickener basin and dewatering equipment",
     description:
       "Discuss your sludge treatment plant equipment and fabrication requirements with our team.",
     items: [],
@@ -59,7 +61,8 @@ export const products = [
     slug: "process-equipment",
     name: "Process Equipment",
     image: "client-process-equipment",
-    imageAlt: "Industrial process columns, vessels, piping and access platforms",
+    imageAlt:
+      "Industrial process columns, vessels, piping and access platforms",
     description: "Equipment for industrial process and thermal applications.",
     items: ["Pressure Vessels", "Boilers", "Heat Exchangers", "Evaporators"],
   },
@@ -99,14 +102,16 @@ export const industrialCategories = [
     name: "PIPING",
     href: "/products/power-plant-equipment",
     image: "client-piping",
-    imageAlt: "Industrial piping with valves, flanges and connected process equipment",
+    imageAlt:
+      "Industrial piping with valves, flanges and connected process equipment",
   },
   {
     slug: "process-equipments",
     name: "PROCESS EQUIPMENTS",
     href: "/products/process-equipment",
     image: "client-process-equipment",
-    imageAlt: "Industrial process columns, vessels, piping and access platforms",
+    imageAlt:
+      "Industrial process columns, vessels, piping and access platforms",
   },
   {
     slug: "power-plant-inlet-exhaust-duct-systems",
@@ -150,4 +155,27 @@ export const services = [
     image: "fabrication-service.png",
     imageAlt: "Welder fabricating a metal vessel in an industrial workshop",
   },
+];
+
+export const sectors = [
+  { name: "Oil & Gas", image: "well-testing.jpg", slug: "oil-gas" },
+  { name: "Power & Energy", image: "power.jpg", slug: "power" },
+  { name: "Petrochemical", image: "refinery.jpg", slug: "petrochemical" },
+  { name: "Water Treatment", image: "water.jpg", slug: "water" },
+  {
+    name: "Industrial Manufacturing",
+    image: "plant.jpg",
+    slug: "manufacturing",
+  },
+  {
+    name: "Infrastructure",
+    image: "client-heavy-structures.jpg",
+    slug: "infrastructure",
+  },
+];
+
+export const socialProfiles = [
+  { name: "LinkedIn", url: process.env.NEXT_PUBLIC_KB_LINKEDIN },
+  { name: "Facebook", url: process.env.NEXT_PUBLIC_KB_FACEBOOK },
+  { name: "YouTube", url: process.env.NEXT_PUBLIC_KB_YOUTUBE },
 ];

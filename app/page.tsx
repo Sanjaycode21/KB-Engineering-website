@@ -6,7 +6,7 @@ import Motion from "@/components/motion";
 import ServicesMotion from "@/components/services-motion";
 import Hero from "@/components/hero";
 import EngineeringGeometry from "@/components/engineering-geometry";
-import { industrialCategories, services } from "@/lib/data";
+import { industrialCategories, services, sectors } from "@/lib/data";
 import SectionDivider from "@/components/section-divider";
 
 const homepageServiceImages = [
@@ -84,7 +84,7 @@ export default function Home() {
         <EngineeringGeometry variant="services" />
         <div className="container services-layout">
           <div className="services-heading" data-reveal>
-            <p className="eyebrow">OUR SERVICES</p>
+            <p className="eyebrow">OPERATIONALS</p>
             <h2>
               A complete <br />
               EPC Solution.
@@ -133,6 +133,30 @@ export default function Home() {
         </div>
       </section>
       <SectionDivider />
+      <section className="container industries" id="sectors">
+        <p className="eyebrow">SECTORS</p>
+        <h2>Industrial applications</h2>
+        <p>Illustrative sectors · Pending client confirmation</p>
+        <div>
+          {sectors.map((item) => (
+            <Link
+              id={item.slug}
+              key={item.slug}
+              href={`/contact?service=Engineering&sector=${item.slug}`}
+            >
+              <Image
+                fill
+                sizes="(max-width: 700px) 50vw, 16vw"
+                src={`/images/${item.image}`}
+                alt=""
+              />
+              <span>
+                {item.name} <ArrowRight size={18} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="products-section">
         <div className="container">
           <div className="section-heading" data-reveal>
@@ -146,14 +170,19 @@ export default function Home() {
               diverse industrial applications.
             </p>
           </div>
-          <ProductGrid />
-          <div className="products-foot">
-            <span>
-              Explore our range. Find the right starting point for your project.
-            </span>
-            <Link href="/products" className="text-link">
-              View all products <ArrowRight size={17} />
-            </Link>
+        </div>
+        <div className="plant-backdrop">
+          <div className="container">
+            <ProductGrid />
+            <div className="products-foot">
+              <span>
+                Explore our range. Find the right starting point for your
+                project.
+              </span>
+              <Link href="/products" className="text-link">
+                View all products <ArrowRight size={17} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

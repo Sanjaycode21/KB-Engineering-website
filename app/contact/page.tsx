@@ -1,3 +1,4 @@
+import Location from "@/components/location";
 import PageMotion from "@/components/page-motion";
 import type { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
@@ -69,6 +70,7 @@ export default function Contact() {
           )}
         />
       </section>
+      <Location />
     </main>
   );
 }
