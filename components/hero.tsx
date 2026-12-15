@@ -1,11 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/site";
-import EngineeringGeometry from "@/components/engineering-geometry";
 
 const slides = [
   {
@@ -13,13 +11,12 @@ const slides = [
     alt: "Horizontal cylindrical pressure vessel with flanged connections",
     position: "65% 50%",
     scale: 1,
-    eyebrow: "ENGINEERING / PROCUREMENT / FABRICATION",
-    title: ["Integrated", "Engineering", "& Fabrication", "Solutions."],
+    eyebrow: "Welcome to K B Engineering",
+    title: ["Industrial engineering", "and fabrication"],
     description:
-      "Engineering, procurement and fabrication solutions for industrial equipment and process systems.",
+      "From technical drawings and material sourcing to finished equipment and heavy structures.",
     cta: "Explore Our Capabilities",
     href: "/services",
-    caption: "CONNECTED INDUSTRIAL SOLUTIONS",
   },
   {
     image: "client-heat-exchangers",
@@ -27,12 +24,11 @@ const slides = [
     position: "60% 50%",
     scale: 1,
     eyebrow: "INDUSTRIAL EQUIPMENT / PROCESS SYSTEMS",
-    title: ["Industrial", "Equipment", "& Process", "Systems."],
+    title: ["Equipment for", "process plants"],
     description:
-      "Explore skid mounted packages, process equipment, well testing units and power plant equipment.",
+      "Explore pressure vessels, heat exchangers and piping for industrial applications.",
     cta: "Explore Our Products",
     href: "/products",
-    caption: "EQUIPMENT FOR YOUR APPLICATION",
   },
   {
     image: "client-piping",
@@ -40,17 +36,16 @@ const slides = [
     position: "60% 50%",
     scale: 1.25,
     eyebrow: "FABRICATION / MANUFACTURING / ASSEMBLY",
-    title: ["Precision", "Fabrication", "& Package", "Assembly."],
+    title: ["Precision fabrication", "and assembly"],
     description:
       "Manufacturing and assembling industrial equipment, structures and packages around your project requirements.",
     cta: "Discuss Your Project",
     href: "/contact?service=Fabrication",
-    caption: "FROM SPECIFICATION TO FABRICATION",
   },
 ];
 
 export default function Hero() {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -80,7 +75,7 @@ export default function Hero() {
     if (focused || !visible || !motionAllowed) return;
     const timer = window.setTimeout(
       () => setActive((current) => (current + 1) % slides.length),
-      4000,
+      6500,
     );
     return () => window.clearTimeout(timer);
   }, [active, focused, visible, motionAllowed]);
@@ -132,12 +127,6 @@ export default function Hero() {
         ))}
       </div>
       <div className="hero-shade" />
-      <EngineeringGeometry variant="hero" />
-      <div className="metal-composition" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className={`metal-piece metal-${i}`} />
-        ))}
-      </div>
       <div className="container hero-inner">
         <div
           className="hero-copy"
@@ -155,21 +144,17 @@ export default function Hero() {
             <h1>
               {slide.title.map((line, i) => (
                 <span className="hero-title-line" key={line}>
-                  {i === 3 ? <em>{line}</em> : line}
+                  {i === 1 ? <em>{line}</em> : line}
                 </span>
               ))}
             </h1>
             <p className="hero-description">{slide.description}</p>
             <div className="hero-actions">
               <Button href={slide.href}>{slide.cta}</Button>
-              <Link href="/contact" className="hero-secondary">
-                Request a Quote <ArrowRight size={16} />
-              </Link>
             </div>
           </div>
         </div>
         <div className="hero-caption">
-          <span className="hero-slide-caption">{slide.caption}</span>
           <div
             className="hero-controls"
             role="group"
