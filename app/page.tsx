@@ -1,37 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import Hero from "@/components/hero";
-import { Button, ProductGrid } from "@/components/site";
+import { Layers, ArrowUpRight } from "lucide-react";
+import { ProductGrid } from "@/components/site";
+import { services } from "@/lib/data";
 
-const destinations = [
-  { title: "About Us", href: "/about", image: "client-heavy-structures" },
-  { title: "Our Services", href: "/services", image: "welding" },
-  { title: "Products", href: "/products", image: "client-heat-exchangers" },
-  { title: "Contact Us", href: "/contact", image: "engineering" },
-];
+function SectionTitle({ label, title, accent }: { label: string; title: string; accent: string }) {
+  return (
+    <div className="division-title">
+      <p><Layers aria-hidden />{label}</p>
+      <h2>{title} <span>{accent}</span></h2>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <main id="main" className="kb-home">
-      <Hero />
-      <nav className="kb-links" aria-label="Explore K B Engineering">
-        {destinations.map(({ title, href, image }) => (
-          <Link key={href} href={href}>
-            <Image src={`/images/${image}.jpg`} alt="" fill sizes="(max-width: 760px) 50vw, 25vw" />
-            <span>{title}<ArrowUpRight aria-hidden size={24} /></span>
-          </Link>
-        ))}
-      </nav>
-      <section className="container kb-products" aria-labelledby="products-title">
-        <div className="kb-heading">
-          <div>
-            <p className="eyebrow">K B Engineering · Ranipet, Tamil Nadu</p>
-            <h2 id="products-title">Industrial equipment &amp; structures</h2>
-          </div>
-          <Button href="/products">All products</Button>
+      <section className="workshop">
+        <Image src="/images/fabrication-service.png" alt="Welder at work in a fabrication workshop" fill priority sizes="100vw" />
+        <div>
+          <p>Welcome to K B Engineering</p>
+          <h1>From engineering drawings<br /><span>to finished equipment</span></h1>
         </div>
+      </section>
+      <section>
+        <SectionTitle label="About Us" title="Industrial fabrication in" accent="Ranipet, Tamil Nadu" />
+        <div className="factory-view">
+          <Image src="/images/client-heavy-structures.jpg" alt="Steel frame of an industrial building" fill sizes="100vw" />
+          <div>
+            <p><strong>K B Engineering Enterprises Private Limited</strong> provides engineering, procurement and fabrication services for industrial plants. Our work covers pressure vessels, heat exchangers, piping, duct systems and heavy steel structures.</p>
+            <Link href="/about">More information <ArrowUpRight size={18} /></Link>
+          </div>
+        </div>
+      </section>
+      <section id="capabilities">
+        <SectionTitle label="Our Services" title="Engineering, procurement" accent="and fabrication" />
+        <div className="capability-grid">
+          {services.map(service => (
+            <Link href="/services" key={service.name}>
+              <Image src={`/images/${service.image}`} alt={service.imageAlt} fill sizes="(max-width: 760px) 100vw, 33vw" />
+              <span>{service.name}<ArrowUpRight /></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="catalogue">
+        <SectionTitle label="Products" title="Industrial equipment" accent="and structures" />
         <ProductGrid />
+        <Link className="all-products" href="/products">Explore all products <ArrowUpRight size={18} /></Link>
       </section>
     </main>
   );
